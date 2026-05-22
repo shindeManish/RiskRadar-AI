@@ -1,0 +1,141 @@
+/*
+ * Aura-Risk · frontend/app/globals.css
+ * Cyber-Minimalism design tokens + global resets.
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Color Tokens ────────────────────────────────────────────────────────── */
+:root {
+  --obsidian:      #050505;
+  --obsidian-2:    #0a0a0f;
+  --obsidian-3:    #111118;
+  --obsidian-4:    #1a1a24;
+  --obsidian-5:    #22222e;
+  --cyan:          #00F0FF;
+  --crimson:       #FF003C;
+  --amber:         #FFB800;
+  --green:         #00FF88;
+  --text-primary:  #E8E8F0;
+  --text-secondary:#6B6B8A;
+  --text-muted:    #3D3D52;
+  --border:        rgba(255, 255, 255, 0.06);
+}
+
+/* ─── Base reset ──────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; }
+
+body {
+  margin: 0;
+  background: var(--obsidian);
+  color: var(--text-primary);
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+}
+
+.font-mono,
+code,
+pre {
+  font-family: var(--font-space-mono), 'Courier New', monospace;
+}
+
+/* ─── Scrollbar ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar             { width: 4px; height: 4px; }
+::-webkit-scrollbar-track       { background: transparent; }
+::-webkit-scrollbar-thumb       { background: var(--obsidian-5); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ─── Selection ───────────────────────────────────────────────────────────── */
+::selection {
+  background: rgba(0, 240, 255, 0.2);
+  color: var(--text-primary);
+}
+
+/* ─── Tailwind layer overrides ────────────────────────────────────────────── */
+@layer base {
+  h1 { @apply text-2xl font-medium; }
+  h2 { @apply text-xl  font-medium; }
+  h3 { @apply text-lg  font-medium; }
+
+  input, textarea, select {
+    @apply bg-[#111118] text-[#E8E8F0] outline-none;
+  }
+
+  button { @apply cursor-pointer; }
+  button:disabled { @apply cursor-not-allowed opacity-40; }
+}
+
+@layer utilities {
+  /* Glow effects */
+  .glow-cyan    { box-shadow: 0 0 20px rgba(0, 240, 255, 0.25); }
+  .glow-crimson { box-shadow: 0 0 20px rgba(255, 0, 60, 0.25);  }
+  .glow-green   { box-shadow: 0 0 20px rgba(0, 255, 136, 0.25); }
+
+  /* Text glow */
+  .text-glow-cyan    { text-shadow: 0 0 12px rgba(0, 240, 255, 0.6); }
+  .text-glow-crimson { text-shadow: 0 0 12px rgba(255, 0, 60, 0.6);  }
+
+  /* Glassmorphism helper */
+  .glass {
+    background: rgba(10, 10, 15, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  /* Scanline overlay */
+  .scanlines::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.025) 2px,
+      rgba(0, 0, 0, 0.025) 4px
+    );
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* Animated gradient border */
+  .border-gradient-cyan {
+    border: 1px solid;
+    border-image: linear-gradient(135deg, rgba(0,240,255,0.4), rgba(0,240,255,0)) 1;
+  }
+
+  /* Thin scrollbar */
+  .scrollbar-thin::-webkit-scrollbar            { width: 3px; }
+  .scrollbar-thin::-webkit-scrollbar-track      { background: transparent; }
+  .scrollbar-thin::-webkit-scrollbar-thumb      { background: var(--obsidian-5); border-radius: 2px; }
+  .scrollbar-track-transparent::-webkit-scrollbar-track { background: transparent; }
+  .scrollbar-thumb-obsidian::-webkit-scrollbar-thumb    { background: var(--obsidian-5); }
+}
+
+/* ─── Animation keyframes ─────────────────────────────────────────────────── */
+@keyframes pulse-ring {
+  0%, 100% { transform: scale(1);    opacity: 0.4; }
+  50%       { transform: scale(1.15); opacity: 0.8; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 0.4; }
+  50%       { opacity: 1.0; }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1.0; }
+  50%       { opacity: 0.3; }
+}
+
+.animate-fade-in    { animation: fade-in 0.4s ease both; }
+.animate-pulse-ring { animation: pulse-ring 2s ease-in-out infinite; }
+.animate-shimmer    { animation: shimmer 1.5s ease-in-out infinite; }
+.animate-blink      { animation: blink 1.2s ease-in-out infinite; }

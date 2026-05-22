@@ -1,0 +1,145 @@
+================================================================
+AURA-RISK — PROJECT EXPLAINER
+How it works, what it does, and how to explain it to anyone
+================================================================
+
+WHAT IS AURA-RISK IN ONE LINE?
+Aura-Risk is an AI-powered financial document analyser that
+reads your PDF, masks all private data, sends it through 4
+specialised AI agents, and shows you a risk score on a 3D
+glowing orb in real time.
+
+----------------------------------------------------------------
+THE SIMPLE EXPLANATION
+----------------------------------------------------------------
+You upload a company annual report or portfolio PDF.
+The system does 5 things automatically:
+
+1. PRIVACY FIREWALL
+   Scans and hides all sensitive info — names, account numbers,
+   phone numbers, emails, SSNs — before any AI touches it.
+
+2. MANAGER AGENT
+   Reads your question, breaks it into tasks, assigns work
+   to the Research and Audit agents like a boss to his team.
+
+3. RESEARCH AGENT
+   Goes online and searches Google for the latest news about
+   the company — stock downgrades, lawsuits, market trends.
+
+4. AUDIT AGENT
+   Reads YOUR document and looks for red flags:
+   - Is the company borrowing too much?
+   - Can they pay their bills?
+   - Did auditors raise concerns?
+   - Are revenues falling?
+
+5. SYNTHESIS AGENT
+   Combines Research + Audit findings and calculates:
+   - A RISK SCORE (0 to 100)
+   - A RISK LEVEL (LOW / MEDIUM / HIGH / CRITICAL)
+   - A written executive summary
+
+6. THE 3D ORB
+   LOW risk  = smooth green sphere
+   HIGH risk = spiky red jagged shape
+   The orb changes shape and colour based on the risk score.
+
+----------------------------------------------------------------
+WHAT KIND OF PDF TO UPLOAD
+----------------------------------------------------------------
+PERFECT:
+- Company Annual Reports (10-K, 10-Q filings)
+- Balance Sheets and Income Statements
+- Audit Reports
+- Investment Portfolio Summaries
+- Loan / Credit Agreements
+- IPO Prospectus documents
+
+ALSO WORKS:
+- Market Research Reports
+- Earnings Call Transcripts
+- Venture Capital pitch decks (financial sections)
+
+WHERE TO GET FREE PDFs TO TEST:
+- SEC EDGAR: https://www.sec.gov/cgi-bin/browse-edgar
+  Search any public company, click Filings, choose 10-K
+- Google: "Apple annual report 2024 PDF"
+- Google: "Tesla 10-K PDF 2024"
+- Your broker app (Zerodha, Groww) - download portfolio PDF
+
+----------------------------------------------------------------
+THE TECH STACK
+----------------------------------------------------------------
+FRONTEND (what you see):
+  Next.js 15      - web framework
+  React           - interactive UI components
+  Framer Motion   - animations
+  Canvas 2D       - the 3D animated Risk Orb
+  TypeScript      - safer JavaScript
+
+BACKEND (the brain):
+  Python 3.12     - main programming language
+  FastAPI         - server that handles requests
+  CrewAI          - manages the 4 AI agents
+  LangChain       - connects AI to your document (RAG)
+  OpenAI GPT-4o   - the AI brain powering all agents
+
+SECURITY:
+  spaCy NER       - AI that finds and masks names, orgs
+  Regex Patterns  - catches SSNs, card numbers, emails
+
+DATABASE:
+  Supabase        - cloud database
+  PostgreSQL      - database engine
+  pgvector        - stores document as searchable vectors
+
+----------------------------------------------------------------
+HOW TO EXPLAIN IT
+----------------------------------------------------------------
+TO A NON-TECHNICAL PERSON:
+"I built an app where you upload a financial PDF and 4 AI
+agents automatically analyse it for risk. One searches the
+internet for news, another reads the document for red flags,
+and a third combines everything into a risk score shown on
+a 3D animated ball that changes shape and colour."
+
+TO A TECHNICAL PERSON:
+"Multi-agent RAG pipeline built with CrewAI and LangChain
+on FastAPI. Documents anonymised with spaCy NER before
+ingestion. Chunks embedded with OpenAI text-embedding-3-small
+and stored in Supabase pgvector. Manager Agent orchestrates
+a Researcher using Serper web search and an Auditor using
+similarity search, feeding into a Synthesis Agent that scores
+risk 0-100. Agent thoughts stream via SSE to a Next.js
+frontend visualised with a Canvas 2D morphing orb."
+
+TO A RECRUITER:
+"Full-stack AI platform demonstrating multi-agent
+orchestration, RAG pipelines, real-time streaming, PII
+anonymisation, vector databases, and 3D data visualisation
+in a production-ready system."
+
+----------------------------------------------------------------
+RISK LEVELS
+----------------------------------------------------------------
+0-24   LOW      Green smooth orb - company looks healthy
+25-49  MEDIUM   Amber orb - some concerns, elevated debt
+50-74  HIGH     Red jagged orb - serious red flags
+75-100 CRITICAL Fully spiked red orb - imminent danger
+
+----------------------------------------------------------------
+STARTING THE PROJECT
+----------------------------------------------------------------
+Terminal 1 (Backend):
+  cd ~/Desktop/aura-risk/backend
+  source venv/bin/activate
+  uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+
+Terminal 2 (Frontend):
+  cd ~/Desktop/aura-risk/frontend
+  npm run dev
+
+Browser: http://localhost:3000/dashboard
+
+================================================================
